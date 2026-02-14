@@ -29,29 +29,24 @@ const BIG_HEART_SHARD_COUNT = 30;
 
 const SECRET_MESSAGES = [
   "Only you 💖",
-  "Forever mine ✨",
   "My world 🌙",
-  "You matter 💫",
   "My everything 🌟",
-  "Dream with me 🦋",
+  "Your smile 🦋",
   "Always yours 🌸",
   "You are loved 💕",
   "Soulmate 💜",
   "My heart 🌺",
   "You're beautiful 🌷",
   "Endlessly 🔥",
-  "Be mine 😊",
+  "You slay 😊",
   "My star ⭐",
   "Pure love 🎉",
-  "Fearless love 🦁",
   "You inspire me 💝",
   "My forever 🔮",
   "You're amazing 🎀",
   "All my love 💞",
   "Our journey 🛤️",
-  "You glow 🕯️",
   "My queen 👑",
-  "Together 🚀",
   "Love wins 💗",
 ];
 
@@ -277,6 +272,7 @@ export default function HeartUniverse() {
       curveSegments: 18,
     });
     heartGeo.center();
+    heartGeo.rotateZ(Math.PI); // flip so lobes face up, tip points down
     heartGeo.computeVertexNormals();
 
     const heartMat = new THREE.MeshStandardMaterial({
@@ -407,6 +403,7 @@ export default function HeartUniverse() {
       curveSegments: 8,
     });
     shardGeo.center();
+    shardGeo.rotateZ(Math.PI);
     shardGeo.computeVertexNormals();
 
     const shardBaseMat = new THREE.MeshStandardMaterial({
@@ -739,12 +736,9 @@ export default function HeartUniverse() {
         glowPos.needsUpdate = true;
         glowMat.opacity = 0.4 * (1 - ease * 0.7);
 
-        // smoothly move camera to face center
-        const camDist = camera.position.length();
-        if (camDist > 40) {
-          camera.position.lerp(new THREE.Vector3(0, 5, 35), 0.02);
-          controls.target.lerp(new THREE.Vector3(0, 0, 0), 0.02);
-        }
+        // smoothly move camera to a good viewing position regardless of where user is
+        camera.position.lerp(new THREE.Vector3(0, 2, 80), 0.03);
+        controls.target.lerp(new THREE.Vector3(0, 0, 0), 0.03);
 
         if (mergeT >= 1) {
           // merge complete → show big heart
